@@ -367,3 +367,14 @@ html { scrollbar-color: var(--tinta-600) var(--tinta-900); scrollbar-width: thin
   .hero__nome { font-size: clamp(3.5rem, 21vw, 6rem); }
   .hero__links { justify-self: stretch; }
 }
+
+/* ---------- Movimento de scroll ---------- */
+/* Smooth scrolling: html { scroll-behavior: smooth } (desligado com movimento reduzido) */
+html.anima-scroll [data-reveal] {
+  --d: calc(var(--i, 0) * 55ms);
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .7s var(--ease) var(--d), transform .9s var(--ease) var(--d), color .3s var(--ease), -webkit-text-stroke-color .45s var(--ease);
+}
+html.anima-scroll [data-reveal].visivel { opacity: 1; transform: none; }
+/* Parallax sutil, por propriedade separada para não disputar com os transforms existentes */
+.hero__java, .vitrine__img { translate: 0 var(--par, 0px); }

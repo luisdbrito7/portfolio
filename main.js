@@ -119,8 +119,67 @@ function placeholders() {
   });
 }
 
+/* Movimento de scroll: reveal com stagger e parallax sutil.
+   Sem JS ou com movimento reduzido, todo o conteúdo fica visível e parado. */
+function animacoesScroll() {
+  const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduzido || !("IntersectionObserver" in window)) return;
+
+  const grupos = [
+    [".secao__topo > *", true],
+    [".ferramentas li", true],
+    [".projeto-destaque__midia", false],
+    [".projeto-destaque__texto > *", true],
+    [".insta__titulo, .insta__handle, .insta__rodape", true],
+    [".contato__titulo, .contato__frase", true],
+    [".contato__canais li", true],
+  ];
+  const alvos = [];
+  for (const [seletor, escalonar] of grupos) {
+    document.querySelectorAll(seletor).forEach((n, i) => {
+      n.setAttribute("data-reveal", "");
+      n.style.setProperty("--i", escalonar ? Math.min(i, 10) : 0);
+      alvos.push(n);
+    });
+  }
+  document.documentElement.classList.add("anima-scroll");
+  const obs = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("visivel");
+      obs.unobserve(e.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  alvos.forEach((n) => obs.observe(n));
+
+  // Parallax: só em elementos decorativos e só em telas maiores
+  if (!window.matchMedia("(min-width: 721px)").matches) return;
+  const duke = document.querySelector(".hero__java");
+  const vitrine = document.querySelector(".vitrine");
+  const imgs = vitrine ? [...vitrine.querySelectorAll(".vitrine__img")] : [];
+  let agendado = false;
+  const atualizar = () => {
+    agendado = false;
+    const y = window.scrollY;
+    if (duke && y < window.innerHeight * 1.2) duke.style.setProperty("--par", (y * 0.12).toFixed(1) + "px");
+    if (vitrine) {
+      const r = vitrine.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) {
+        const d = r.top + r.height / 2 - window.innerHeight / 2;
+        imgs[0]?.style.setProperty("--par", (d * 0.05).toFixed(1) + "px");
+        imgs[1]?.style.setProperty("--par", (d * -0.035).toFixed(1) + "px");
+      }
+    }
+  };
+  const agendar = () => { if (!agendado) { agendado = true; requestAnimationFrame(atualizar); } };
+  window.addEventListener("scroll", agendar, { passive: true });
+  window.addEventListener("resize", agendar);
+  atualizar();
+}
+
 renderProjetos();
 navegacao();
 placeholders();
+animacoesScroll();
 document.querySelectorAll("[data-ano]").forEach((n) => (n.textContent = new Date().getFullYear()));
 requestAnimationFrame(() => document.documentElement.classList.add("pronto"));
