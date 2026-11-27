@@ -1,0 +1,9 @@
+# Asset antigo, não usado pela página
+assets/mavis-peca-bastidores.png
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*

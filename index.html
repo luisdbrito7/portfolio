@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luís de Brito · Engenharia da Computação</title>
+  <meta name="description" content="Portfólio de Luís de Brito, estudante de Engenharia da Computação e desenvolvedor de software.">
+  <meta name="theme-color" content="#0C0D13">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="pular" href="#sobre">Pular para o conteúdo</a>
+
+  <!-- Selo reutilizado (símbolo pessoal, inspirado de forma abstrata no selo Majin) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="selo" viewBox="0 0 120 132">
+        <path d="M12 118 L22 100 L22 14 L60 96 L98 14 L98 100 L108 118" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"/>
+        <path d="M60 110 L66 118 L60 126 L54 118 Z" fill="var(--violeta-500)"/>
+      </symbol>
+      <symbol id="seta" viewBox="0 0 24 24"><path d="M7 17 L17 7 M9 7 H17 V15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+      <symbol id="documento" viewBox="0 0 24 24"><path d="M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19 M9 13 H16 M9 17 H14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="miter"/></symbol>
+      <symbol id="envelope" viewBox="0 0 24 24"><path d="M3 6 H21 V18 H3 Z M3 6 L12 13 L21 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="miter"/></symbol>
+      <symbol id="no" viewBox="0 0 10 10"><path d="M5 0 L10 5 L5 10 L0 5 Z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="nav" data-nav>
+    <a class="nav__marca" href="#sobre" aria-label="Luís de Brito, início">
+      <span>Luís de Brito</span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#sobre" data-secao="sobre">Sobre</a>
+      <a href="#stack" data-secao="stack">Stack</a>
+      <a href="#projetos" data-secao="projetos">Projetos</a>
+      <a href="#contato" data-secao="contato">Contato</a>
+    </nav>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu-movel" data-menu-abrir>Menu</button>
+  </header>
+
+  <div class="menu-movel" id="menu-movel" hidden data-menu>
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#stack">Stack</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="menu-movel__fechar" type="button" data-menu-fechar>Fechar</button>
+  </div>
+
+  <main>
+    <!-- SOBRE / HERO -->
+    <section class="hero" id="sobre" aria-labelledby="titulo-nome">
+      <h1 class="hero__nome" id="titulo-nome"><span>Luís</span> <span>de Brito</span></h1>
+
+      <div class="hero__corpo">
+        <div class="hero__sobre">
+          <p class="hero__area">Engenharia da Computação, IFMA <span aria-hidden="true">/</span> Engenharia de Software</p>
+          <p class="hero__bio">Estudo Engenharia da Computação no IFMA e escolhi a Engenharia de Software como foco. É nela que a palavra engenharia faz mais sentido para mim: pegar uma ideia, pensar a solução e construir até ela funcionar de verdade.</p>
+        </div>
+
+        <div class="hero__links">
+          <div class="hero__acoes">
+            <a class="botao botao--principal" href="mailto:luisdbritoo@outlook.com">
+              <svg aria-hidden="true"><use href="#envelope"/></svg>Enviar e-mail
+            </a>
+            <!-- Currículo em português: adicionar href="arquivo.pdf" quando o PDF existir -->
+          <a class="curriculo" aria-disabled="true">
+              <svg aria-hidden="true"><use href="#documento"/></svg>
+              <span><strong>Currículo</strong><small>Português · PDF</small></span>
+            </a>
+            <!-- Resume em inglês: adicionar href="arquivo.pdf" quando o PDF existir -->
+          <a class="curriculo" aria-disabled="true" lang="en">
+              <svg aria-hidden="true"><use href="#documento"/></svg>
+              <span><strong>Resume</strong><small>English · PDF</small></span>
+            </a>
+          </div>
+
+          <ul class="hero__redes" aria-label="Redes">
+            <li><a href="https://www.instagram.com/eng.luisdebrito/" target="_blank" rel="noopener">Instagram<svg aria-hidden="true"><use href="#seta"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/lu%C3%ADs-de-brito-78815326b/" target="_blank" rel="noopener">LinkedIn<svg aria-hidden="true"><use href="#seta"/></svg></a></li>
+            <li><a href="https://github.com/luisdbrito7" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#seta"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="hero__agora">
+        <svg aria-hidden="true"><use href="#no"/></svg>
+        <span class="hero__agora-rotulo">Agora</span>
+        <span>Estudando Engenharia da Computação no IFMA, com foco em back-end</span>
+      </p>
+    </section>
+
+    <!-- STACK -->
+    <section class="secao stack" id="stack" aria-labelledby="titulo-stack">
+      <div class="secao__topo">
+        <h2 class="titulo" id="titulo-stack">Ferramentas<br>do dia a dia</h2>
+        <p class="secao__intro">Meu terreno é o que roda por trás: a lógica da aplicação, os dados e a infraestrutura que mantém tudo de pé.</p>
+      </div>
+      <ul class="ferramentas" aria-label="Ferramentas">
+        <li>Java</li>
+        <li>Spring Boot</li>
+        <li>Spring Security</li>
+        <li>Spring Data JPA</li>
+        <li>APIs REST</li>
+        <li>PostgreSQL</li>
+        <li>SQL</li>
+        <li>JUnit</li>
+        <li>Maven</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        <li>IntelliJ IDEA</li>
+      </ul>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="secao projetos" id="projetos" aria-labelledby="titulo-projetos">
+      <div class="secao__topo">
+        <h2 class="titulo" id="titulo-projetos">Projetos</h2>
+        <p class="secao__intro">Sistemas que saíram do papel. Cada um com código, decisões e o que ainda falta.</p>
+      </div>
+      <div class="lista-projetos" data-projetos></div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="insta" id="instagram" aria-labelledby="titulo-insta">
+      <div class="insta__interno">
+        <h2 class="insta__titulo" id="titulo-insta">Engenharia, em vídeo</h2>
+        <a class="insta__handle" href="https://www.instagram.com/eng.luisdebrito/" target="_blank" rel="noopener">@eng.luisdebrito</a>
+        <div class="insta__rodape">
+          <p class="insta__texto">No Instagram eu produzo conteúdo técnico e vídeos sobre engenharia e desenvolvimento de software: o que estou estudando, construindo e aprendendo no caminho.</p>
+          <a class="botao botao--claro" href="https://www.instagram.com/eng.luisdebrito/" target="_blank" rel="noopener">Seguir no Instagram<svg aria-hidden="true"><use href="#seta"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contato" id="contato" aria-labelledby="titulo-contato">
+      <div class="contato__interno">
+        <div class="contato__topo">
+          <h2 class="contato__titulo" id="titulo-contato">Vamos<br>conversar</h2>
+          <p class="contato__frase">Sobre um projeto, uma vaga, uma ideia ou uma conversa. Respondo por qualquer um destes canais.</p>
+        </div>
+
+        <ul class="contato__canais">
+          <li><a href="mailto:luisdbritoo@outlook.com"><span class="canal__nome">E-mail</span><span class="canal__valor">luisdbritoo@outlook.com</span><svg aria-hidden="true"><use href="#seta"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/lu%C3%ADs-de-brito-78815326b/" target="_blank" rel="noopener"><span class="canal__nome">LinkedIn</span><span class="canal__valor">linkedin.com/in/luís-de-brito-78815326b</span><svg aria-hidden="true"><use href="#seta"/></svg></a></li>
+          <li><a href="https://www.instagram.com/eng.luisdebrito/" target="_blank" rel="noopener"><span class="canal__nome">Instagram</span><span class="canal__valor">@eng.luisdebrito</span><svg aria-hidden="true"><use href="#seta"/></svg></a></li>
+        </ul>
+
+        <footer class="rodape">
+          <span>Luís de Brito, <span data-ano>2026</span></span>
+          <span>Protótipo · Fase 1</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="aviso" role="status" aria-live="polite" data-aviso hidden></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
