@@ -326,3 +326,44 @@ html { scrollbar-color: var(--tinta-600) var(--tinta-900); scrollbar-width: thin
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* ---------- Hero: nome no alto, Duke à direita ---------- */
+.hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); grid-template-rows: 1fr auto; column-gap: clamp(24px, 4vw, 64px); align-content: stretch; }
+.hero__texto { align-self: center; min-width: 0; }
+.hero__nome { font-size: clamp(4rem, 11vw, 10rem); }
+.hero__corpo { grid-template-columns: 1fr; gap: 0; margin-top: clamp(28px, 3vw, 40px); }
+.hero__links { justify-self: start; margin-top: 36px; }
+.hero__java { align-self: center; justify-self: end; width: 100%; max-width: 340px; }
+.hero__agora { grid-column: 1 / -1; }
+.java-arte { width: 100%; height: auto; overflow: visible; }
+
+/* Duke (mascote do Java, licença BSD), nas cores do portfólio */
+.duke-corpo { fill: var(--tinta-850); }
+.duke-cabeca { fill: var(--osso); }
+.duke-contorno { fill: none; stroke: var(--osso); stroke-width: 5; stroke-linejoin: round; }
+.duke-nariz { fill: var(--violeta-500); stroke: var(--tinta-950); stroke-width: 3; }
+.duke-nariz-sombra { fill: var(--violeta-600); opacity: .9; }
+.duke-nariz-brilho { fill: var(--violeta-200); opacity: .55; }
+.duke-dedo { fill: none; stroke: var(--osso); stroke-width: 26; stroke-linecap: round; }
+.duke-palma { fill: var(--osso); }
+.duke-braco-fino { fill: none; stroke: var(--osso); stroke-width: 9; stroke-linecap: round; }
+.duke-aceno { transform-box: view-box; transform-origin: 236px 300px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.pronto) .duke { opacity: 0; transform: translateY(14px); }
+  .duke { transition: opacity .9s var(--ease) .2s, transform 1.2s var(--ease) .2s; }
+  @keyframes duke-acena { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-7deg); } 80% { transform: rotate(3deg); } }
+  html.pronto .duke-aceno { animation: duke-acena 1.6s var(--ease) 1.1s 1; }
+  .hero__java:hover .duke-aceno { animation: duke-acena 1.4s var(--ease) 0s 1; }
+}
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .5fr); min-height: auto; padding-top: 140px; }
+  .hero__java { max-width: 220px; }
+}
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto auto auto; padding-top: 112px; }
+  .hero__java { grid-row: 1; justify-self: start; max-width: 112px; margin-bottom: 28px; }
+  .hero__texto { grid-row: 2; }
+  .hero__agora { grid-row: 3; }
+  .hero__nome { font-size: clamp(3.5rem, 21vw, 6rem); }
+  .hero__links { justify-self: stretch; }
+}
