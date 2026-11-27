@@ -378,3 +378,10 @@ html.anima-scroll [data-reveal] {
 html.anima-scroll [data-reveal].visivel { opacity: 1; transform: none; }
 /* Parallax sutil, por propriedade separada para não disputar com os transforms existentes */
 .hero__java, .vitrine__img { translate: 0 var(--par, 0px); }
+/* Fade up do hero na carga da página (CSS puro: sem piscar e sem depender do JS) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sobe { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  .hero__area, .hero__bio, .hero__acoes, .hero__redes, .hero__agora { animation: sobe .8s var(--ease) both; }
+  .hero__area { animation-delay: .3s; } .hero__bio { animation-delay: .38s; } .hero__acoes { animation-delay: .46s; }
+  .hero__redes { animation-delay: .54s; } .hero__agora { animation-delay: .62s; }
+}

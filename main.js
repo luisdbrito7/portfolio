@@ -125,6 +125,7 @@ function animacoesScroll() {
   const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduzido || !("IntersectionObserver" in window)) return;
 
+  // [seletor, escalonar, início do escalonamento]
   const grupos = [
     [".secao__topo > *", true],
     [".ferramentas li", true],
@@ -133,12 +134,13 @@ function animacoesScroll() {
     [".insta__titulo, .insta__handle, .insta__rodape", true],
     [".contato__titulo, .contato__frase", true],
     [".contato__canais li", true],
+    [".rodape", false],
   ];
   const alvos = [];
-  for (const [seletor, escalonar] of grupos) {
+  for (const [seletor, escalonar, inicio = 0] of grupos) {
     document.querySelectorAll(seletor).forEach((n, i) => {
       n.setAttribute("data-reveal", "");
-      n.style.setProperty("--i", escalonar ? Math.min(i, 10) : 0);
+      n.style.setProperty("--i", escalonar ? Math.min(i + inicio, 10) : 0);
       alvos.push(n);
     });
   }
@@ -149,7 +151,7 @@ function animacoesScroll() {
       e.target.classList.add("visivel");
       obs.unobserve(e.target);
     }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  }, { rootMargin: "0px", threshold: 0 });
   alvos.forEach((n) => obs.observe(n));
 
   // Parallax: só em elementos decorativos e só em telas maiores
