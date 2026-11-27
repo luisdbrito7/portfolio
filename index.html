@@ -6,13 +6,23 @@
   <title>Luís de Brito · Engenharia da Computação</title>
   <meta name="description" content="Portfólio de Luís de Brito, estudante de Engenharia da Computação e desenvolvedor de software.">
   <meta name="theme-color" content="#0C0D13">
+  <script>
+    (function () {
+      var tema = null, idioma = null;
+      try { tema = localStorage.getItem("tema"); idioma = localStorage.getItem("idioma"); } catch (e) {}
+      if (tema === "claro") document.documentElement.setAttribute("data-tema", "claro");
+      if (idioma !== "pt" && idioma !== "en") idioma = (navigator.language || "pt").toLowerCase().indexOf("pt") === 0 ? "pt" : "en";
+      document.documentElement.setAttribute("data-idioma", idioma);
+      if (idioma === "en") document.documentElement.lang = "en";
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="pular" href="#sobre">Pular para o conteúdo</a>
+  <a class="pular" href="#sobre" data-i18n="pular">Pular para o conteúdo</a>
 
   <!-- Selo reutilizado (símbolo pessoal, inspirado de forma abstrata no selo Majin) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -29,26 +39,36 @@
   </svg>
 
   <header class="nav" data-nav>
-    <a class="nav__marca" href="#sobre" aria-label="Luís de Brito, início">
+    <a class="nav__marca" href="#sobre" aria-label="Luís de Brito, início" data-i18n-aria="marca">
       <span>Luís de Brito</span>
     </a>
-    <nav class="nav__links" aria-label="Seções">
-      <a href="#sobre" data-secao="sobre">Sobre</a>
+    <nav class="nav__links" aria-label="Seções" data-i18n-aria="secoes">
+      <a href="#sobre" data-secao="sobre" data-i18n="nav.sobre">Sobre</a>
       <a href="#stack" data-secao="stack">Stack</a>
-      <a href="#projetos" data-secao="projetos">Projetos</a>
-      <a href="#contato" data-secao="contato">Contato</a>
+      <a href="#projetos" data-secao="projetos" data-i18n="nav.projetos">Projetos</a>
+      <a href="#contato" data-secao="contato" data-i18n="nav.contato">Contato</a>
     </nav>
+    <div class="nav__controles">
+      <div class="idioma" role="group" aria-label="Idioma" data-i18n-aria="idioma">
+        <button type="button" data-idioma-btn="pt" aria-pressed="true" lang="pt-BR">PT</button>
+        <button type="button" data-idioma-btn="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <button class="tema" type="button" data-tema-btn aria-label="Ativar tema claro">
+        <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+        <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu-movel" data-menu-abrir>Menu</button>
   </header>
 
   <div class="menu-movel" id="menu-movel" hidden data-menu>
-    <nav aria-label="Seções">
-      <a href="#sobre">Sobre</a>
+    <nav aria-label="Seções" data-i18n-aria="secoes">
+      <a href="#sobre" data-i18n="nav.sobre">Sobre</a>
       <a href="#stack">Stack</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#contato">Contato</a>
+      <a href="#projetos" data-i18n="nav.projetos">Projetos</a>
+      <a href="#contato" data-i18n="nav.contato">Contato</a>
     </nav>
-    <button class="menu-movel__fechar" type="button" data-menu-fechar>Fechar</button>
+    <button class="menu-movel__fechar" type="button" data-menu-fechar data-i18n="fechar">Fechar</button>
   </div>
 
   <main>
@@ -59,18 +79,18 @@
 
       <div class="hero__corpo">
         <div class="hero__sobre">
-          <p class="hero__area">Engenharia da Computação, IFMA <span aria-hidden="true">/</span> Engenharia de Software</p>
-          <p class="hero__bio">Estudo Engenharia da Computação no IFMA e escolhi a Engenharia de Software como foco. É nela que a palavra engenharia faz mais sentido para mim: pegar uma ideia, pensar a solução e construir até ela funcionar de verdade.</p>
+          <p class="hero__area" data-i18n="hero.area">Engenharia da Computação, IFMA <span aria-hidden="true">/</span> Engenharia de Software</p>
+          <p class="hero__bio" data-i18n="hero.bio">Estudo Engenharia da Computação no IFMA e escolhi a Engenharia de Software como foco. É nela que a palavra engenharia faz mais sentido para mim: pegar uma ideia, pensar a solução e construir até ela funcionar de verdade.</p>
         </div>
 
         <div class="hero__links">
           <div class="hero__acoes">
             <a class="botao botao--principal" href="mailto:luisdbritoo@outlook.com">
-              <svg aria-hidden="true"><use href="#envelope"/></svg>Enviar e-mail
+              <svg aria-hidden="true"><use href="#envelope"/></svg><span data-i18n="hero.email">Enviar e-mail</span>
             </a>
           </div>
 
-          <ul class="hero__redes" aria-label="Redes">
+          <ul class="hero__redes" aria-label="Redes" data-i18n-aria="redes">
             <li><a href="https://www.instagram.com/eng.luisdebrito/" target="_blank" rel="noopener">Instagram<svg aria-hidden="true"><use href="#seta"/></svg></a></li>
             <li><a href="https://www.linkedin.com/in/lu%C3%ADs-de-brito-78815326b/" target="_blank" rel="noopener">LinkedIn<svg aria-hidden="true"><use href="#seta"/></svg></a></li>
             <li><a href="https://github.com/luisdbrito7" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#seta"/></svg></a></li>
@@ -80,7 +100,7 @@
       </div>
 
       <div class="hero__java">
-        <svg viewBox="0 0 340 600" class="java-arte java-arte--duke" role="img" aria-label="Duke, o mascote do Java, acenando">
+        <svg viewBox="0 0 340 600" class="java-arte java-arte--duke" role="img" aria-label="Duke, o mascote do Java, acenando" data-i18n-aria="duke">
           <defs><clipPath id="duke-clip"><path d="M72 64 C120 110 200 220 250 320 C280 380 300 470 306 540 C310 575 290 590 268 582 C230 568 200 530 168 520 C136 530 108 570 70 584 C44 594 22 580 24 548 C28 470 52 400 60 340 C66 250 64 150 72 64 Z"/></clipPath></defs>
           <g class="duke">
             <path class="duke-braco-fino" d="M62 352 C30 380 16 428 28 452 C38 472 58 464 62 440"/>
@@ -105,23 +125,23 @@
 
       <p class="hero__agora">
         <svg aria-hidden="true"><use href="#no"/></svg>
-        <span class="hero__agora-rotulo">Agora</span>
-        <span>Estudando Engenharia da Computação no IFMA, com foco em back-end</span>
+        <span class="hero__agora-rotulo" data-i18n="agora.rotulo">Agora</span>
+        <span data-i18n="agora.texto">Estudando Engenharia da Computação no IFMA, com foco em back-end</span>
       </p>
     </section>
 
     <!-- STACK -->
     <section class="secao stack" id="stack" aria-labelledby="titulo-stack">
       <div class="secao__topo">
-        <h2 class="titulo" id="titulo-stack">Ferramentas<br>do dia a dia</h2>
-        <p class="secao__intro">Meu terreno é o que roda por trás: a lógica da aplicação, os dados e a infraestrutura que mantém tudo de pé.</p>
+        <h2 class="titulo" id="titulo-stack" data-i18n="stack.titulo">Ferramentas<br>do dia a dia</h2>
+        <p class="secao__intro" data-i18n="stack.intro">Meu terreno é o que roda por trás: a lógica da aplicação, os dados e a infraestrutura que mantém tudo de pé.</p>
       </div>
-      <ul class="ferramentas" aria-label="Ferramentas">
+      <ul class="ferramentas" aria-label="Ferramentas" data-i18n-aria="ferramentas">
         <li>Java</li>
         <li>Spring Boot</li>
         <li>Spring Security</li>
         <li>Spring Data JPA</li>
-        <li>APIs REST</li>
+        <li data-i18n="stack.rest">APIs REST</li>
         <li>PostgreSQL</li>
         <li>SQL</li>
         <li>JUnit</li>
@@ -135,8 +155,8 @@
     <!-- PROJETOS -->
     <section class="secao projetos" id="projetos" aria-labelledby="titulo-projetos">
       <div class="secao__topo">
-        <h2 class="titulo" id="titulo-projetos">Projetos</h2>
-        <p class="secao__intro">Sistemas que saíram do papel. Cada um com código, decisões e o que ainda falta.</p>
+        <h2 class="titulo" id="titulo-projetos" data-i18n="projetos.titulo">Projetos</h2>
+        <p class="secao__intro" data-i18n="projetos.intro">Sistemas que saíram do papel. Cada um com código, decisões e o que ainda falta.</p>
       </div>
       <div class="lista-projetos" data-projetos></div>
     </section>
@@ -144,11 +164,11 @@
     <!-- INSTAGRAM -->
     <section class="insta" id="instagram" aria-labelledby="titulo-insta">
       <div class="insta__interno">
-        <h2 class="insta__titulo" id="titulo-insta">Engenharia, em vídeo</h2>
+        <h2 class="insta__titulo" id="titulo-insta" data-i18n="insta.titulo">Engenharia, em vídeo</h2>
         <a class="insta__handle" href="https://www.instagram.com/eng.luisdebrito/" target="_blank" rel="noopener">@eng.luisdebrito</a>
         <div class="insta__rodape">
-          <p class="insta__texto">No Instagram eu produzo conteúdo técnico e vídeos sobre engenharia e desenvolvimento de software: o que estou estudando, construindo e aprendendo no caminho.</p>
-          <a class="botao botao--claro" href="https://www.instagram.com/eng.luisdebrito/" target="_blank" rel="noopener">Seguir no Instagram<svg aria-hidden="true"><use href="#seta"/></svg></a>
+          <p class="insta__texto" data-i18n="insta.texto">No Instagram eu produzo conteúdo técnico e vídeos sobre engenharia e desenvolvimento de software: o que estou estudando, construindo e aprendendo no caminho.</p>
+          <a class="botao botao--claro" href="https://www.instagram.com/eng.luisdebrito/" target="_blank" rel="noopener"><span data-i18n="insta.botao">Seguir no Instagram</span><svg aria-hidden="true"><use href="#seta"/></svg></a>
         </div>
       </div>
     </section>
@@ -157,8 +177,8 @@
     <section class="contato" id="contato" aria-labelledby="titulo-contato">
       <div class="contato__interno">
         <div class="contato__topo">
-          <h2 class="contato__titulo" id="titulo-contato">Vamos<br>conversar</h2>
-          <p class="contato__frase">Sobre um projeto, uma vaga, uma ideia ou uma conversa. Respondo por qualquer um destes canais.</p>
+          <h2 class="contato__titulo" id="titulo-contato" data-i18n="contato.titulo">Vamos<br>conversar</h2>
+          <p class="contato__frase" data-i18n="contato.frase">Sobre um projeto, uma vaga, uma ideia ou uma conversa. Respondo por qualquer um destes canais.</p>
         </div>
 
         <ul class="contato__canais">

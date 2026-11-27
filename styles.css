@@ -16,6 +16,8 @@
   --violeta-600: #6439BE;
   --violeta-900: #1A1230;
   --ouro: #E5B93F;
+  --contato-2: #4A4D58;
+  --contato-3: #5B5E69;
 
   --f-texto: "Archivo", system-ui, sans-serif;
   --f-dados: "JetBrains Mono", ui-monospace, monospace;
@@ -64,7 +66,7 @@ html { scrollbar-color: var(--tinta-600) var(--tinta-900); scrollbar-width: thin
 }
 .nav--rolou { background: color-mix(in srgb, var(--tinta-900) 94%, transparent); border-bottom-color: var(--tinta-700); }
 .nav__marca { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: .95rem; letter-spacing: .01em; }
-.nav__links { display: flex; gap: clamp(20px, 3vw, 40px); }
+.nav__links { display: flex; gap: clamp(20px, 3vw, 40px); margin-left: auto; }
 .nav__links a {
   position: relative; font-size: .9rem; font-weight: 500; color: var(--nevoa-400);
   padding-block: 6px; transition: color .25s var(--ease);
@@ -265,7 +267,7 @@ html { scrollbar-color: var(--tinta-600) var(--tinta-900); scrollbar-width: thin
   font-weight: 800; font-variation-settings: "wdth" 64; text-transform: uppercase;
   font-size: clamp(3.25rem, 9vw, 6rem); line-height: .86; letter-spacing: -0.02em;
 }
-.contato__frase { margin-top: 24px; max-width: 48ch; color: #4A4D58; font-size: 1.125rem; }
+.contato__frase { margin-top: 24px; max-width: 48ch; color: var(--contato-2); font-size: 1.125rem; }
 .contato__canais { margin-top: clamp(48px, 7vw, 88px); border-top: 1px solid var(--tinta-900); }
 .contato__canais a {
   display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr) 28px; align-items: center; gap: 16px;
@@ -273,12 +275,12 @@ html { scrollbar-color: var(--tinta-600) var(--tinta-900); scrollbar-width: thin
   transition: background .35s var(--ease), color .35s var(--ease), padding .35s var(--ease);
 }
 .canal__nome { font-weight: 800; font-variation-settings: "wdth" 70; text-transform: uppercase; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1; letter-spacing: -0.01em; }
-.canal__valor { font-family: var(--f-dados); font-size: .9rem; color: #4A4D58; overflow-wrap: anywhere; }
+.canal__valor { font-family: var(--f-dados); font-size: .9rem; color: var(--contato-2); overflow-wrap: anywhere; }
 .contato__canais svg { width: 26px; height: 26px; justify-self: end; transition: transform .35s var(--ease); }
 .contato__canais a:hover { background: var(--tinta-900); color: var(--osso); padding-inline: clamp(16px, 2.5vw, 32px); }
 .contato__canais a:hover .canal__valor { color: var(--violeta-200); }
 .contato__canais a:hover svg { transform: translate(3px, -3px); color: var(--violeta-400); }
-.rodape { display: flex; justify-content: space-between; gap: 16px; margin-top: clamp(64px, 9vw, 112px); font-family: var(--f-dados); font-size: .75rem; color: #5B5E69; }
+.rodape { display: flex; justify-content: space-between; gap: 16px; margin-top: clamp(64px, 9vw, 112px); font-family: var(--f-dados); font-size: .75rem; color: var(--contato-3); }
 
 /* Aviso de link provisório */
 .aviso {
@@ -384,4 +386,55 @@ html.anima-scroll [data-reveal].visivel { opacity: 1; transform: none; }
   .hero__area, .hero__bio, .hero__acoes, .hero__redes, .hero__agora { animation: sobe .8s var(--ease) both; }
   .hero__area { animation-delay: .3s; } .hero__bio { animation-delay: .38s; } .hero__acoes { animation-delay: .46s; }
   .hero__redes { animation-delay: .54s; } .hero__agora { animation-delay: .62s; }
+}
+
+/* ---------- Tema claro ---------- */
+:root[data-tema="claro"] {
+  --tinta-950: #FFFFFF;
+  --tinta-900: #F3F1EB;
+  --tinta-850: #EAE7DF;
+  --tinta-800: #E2DED4;
+  --tinta-700: #D3CEC2;
+  --tinta-600: #B8B2A4;
+  --osso: #11131B;
+  --osso-200: #2A2D38;
+  --nevoa-400: #474C5B;
+  --nevoa-500: #5E6373;
+  --violeta-200: #4E2C99;
+  --violeta-400: #6439BE;
+  --violeta-500: #6F45CC;
+  --violeta-600: #5A34B0;
+  --contato-2: #A7ADBD;
+  --contato-3: #858B9D;
+  color-scheme: light;
+}
+/* A faixa do Instagram continua violeta escura nos dois temas */
+:root[data-tema="claro"] .insta { --osso: #EEECE6; --violeta-200: #D6C8F8; --violeta-400: #A285EC; --tinta-700: #2E2150; }
+:root[data-tema="claro"] .duke-nariz { stroke: #11131B; }
+.logo-tema-claro { display: none; }
+:root[data-tema="claro"] .logo-tema-escuro { display: none; }
+:root[data-tema="claro"] .logo-tema-claro { display: block; }
+
+/* ---------- Controles de tema e idioma ---------- */
+.nav__controles { display: flex; align-items: center; gap: 10px; margin-left: clamp(20px, 3vw, 40px); }
+.idioma { display: flex; border: var(--borda); border-radius: 999px; padding: 3px; }
+.idioma button {
+  font: inherit; font-family: var(--f-dados); font-size: .72rem; font-weight: 500; letter-spacing: .06em;
+  color: var(--nevoa-400); background: none; border: 0; padding: 5px 9px; border-radius: 999px; cursor: pointer;
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.idioma button:hover { color: var(--osso); }
+.idioma button[aria-pressed="true"] { background: var(--osso); color: var(--tinta-900); }
+.tema {
+  width: 34px; height: 34px; border: var(--borda); border-radius: 999px; background: none; color: var(--osso);
+  display: grid; place-items: center; cursor: pointer; transition: border-color .25s var(--ease);
+}
+.tema:hover { border-color: var(--violeta-500); }
+.tema svg { width: 16px; height: 16px; }
+.tema .ico-lua { display: none; }
+:root[data-tema="claro"] .tema .ico-sol { display: none; }
+:root[data-tema="claro"] .tema .ico-lua { display: block; }
+@media (max-width: 720px) {
+  .nav__controles { margin-left: auto; gap: 8px; }
+  .nav__menu { margin-left: 8px; }
 }
